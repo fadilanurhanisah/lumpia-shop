@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FaMapMarkerAlt, FaPhone, FaEnvelope, FaWhatsapp } from 'react-icons/fa';
+import { FaMapMarkerAlt, FaPhone, FaWhatsapp } from 'react-icons/fa'; // <-- FaEnvelope DIHAPUS
 import './Contact.css';
 
 function Contact() {
@@ -12,7 +12,8 @@ function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     const message = `Nama: ${formData.name}%0APesan: ${formData.message}`;
-    window.open(`https://wa.me/+62 857-8451-5455?text=${message}`, '_blank');
+    // PERBAIKAN: Hapus spasi dan tanda plus (+) agar link WA valid
+    window.open(`https://wa.me/6285784515455?text=${message}`, '_blank');
   };
 
   return (

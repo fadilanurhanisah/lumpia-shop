@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaFacebook, FaInstagram, FaWhatsapp, FaTiktok } from 'react-icons/fa';
+import { FaInstagram, FaWhatsapp } from 'react-icons/fa'; // <-- FaFacebook & FaTiktok DIHAPUS
 import './Footer.css';
 
 function Footer() {
@@ -19,24 +19,24 @@ function Footer() {
         </div>
 
         <div className="footer-section">
-  <h4>Ikuti Kami</h4>
-  <div className="social-icons">
-    <a 
-      href="https://instagram.com/lumpia_nagih12" 
-      target="_blank" 
-      rel="noopener noreferrer"
-    >
-      <FaInstagram />
-    </a>
-    <a 
-      href="https://wa.me/6285784515455" 
-      target="_blank" 
-      rel="noopener noreferrer"
-    >
-      <FaWhatsapp />
-    </a>
-  </div>
-</div>
+          <h4>Ikuti Kami</h4>
+          <div className="social-icons">
+            <a 
+              href="https://instagram.com/lumpia_nagih12" 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
+              <FaInstagram />
+            </a>
+            <a 
+              href="https://wa.me/6285784515455" 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
+              <FaWhatsapp />
+            </a>
+          </div>
+        </div>
       </div>
       <div className="footer-bottom">
         <p>&copy; 2025 LumpiaKu. All rights reserved.</p>
