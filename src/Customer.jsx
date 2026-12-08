@@ -32,32 +32,38 @@ function Customer({ user, onLogout }) {
 
   const totalHarga = cart.reduce((total, item) => total + item.harga, 0);
 
-  const handleCheckout = (e) => {
+    const handleCheckout = (e) => {
     e.preventDefault();
     if (cart.length === 0) return alert('Keranjang belanja masih kosong!');
     if (!alamat) return alert('Alamat pengiriman harus diisi!');
 
+    // 1. Ambil data pesanan lama
     const pesananLama = JSON.parse(localStorage.getItem('lumpiaku_pesanan') || '[]');
+    
+    // 2. Buat objek pesanan baru
     const pesananBaru = {
       id: 'INV-' + Date.now(),
       customer: user.nama,
       email: user.email,
       items: cart,
       total: totalHarga,
-      metodePembayaran,
-      alamat,
+      metodePembayaran: metodePembayaran,
+      alamat: alamat,
       status: 'Menunggu Konfirmasi',
       tanggal: new Date().toLocaleString('id-ID')
     };
 
+    // 3. Gabungkan dan simpan ke localStorage
     pesananLama.push(pesananBaru);
     localStorage.setItem('lumpiaku_pesanan', JSON.stringify(pesananLama));
 
     alert('Pesanan berhasil dibuat! Silakan tunggu konfirmasi admin.');
+    
+    // 4. Reset keranjang
     setCart([]);
     setAlamat('');
     setShowCheckout(false);
-    setActivePage('home');
+    setActivePage('home'); // Kembali ke home setelah pesan
   };
 
   const rupiah = (angka) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);

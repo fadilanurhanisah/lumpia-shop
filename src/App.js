@@ -1,38 +1,40 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-
-// Import Halaman
-import Home from './pages/Home';
-import Products from './pages/Products';
-import Contact from './pages/Contact';
-import Admin from './pages/admin/Admin'; // Sesuaikan path dengan struktur folder Anda
-import Auth from './Auth'; // Halaman Login Anda
+import React, { useState, useEffect } from 'react';
+import Auth from './Auth';
+import Admin from './Admin';
+import Customer from './Customer';
 
 function App() {
-  return (
-    <Router>
-      {/* Navigasi Sederhana (Bisa dihapus jika sudah ada Navbar) */}
-      <nav style={{ padding: '15px', backgroundColor: '#333', color: 'white' }}>
-        <Link to="/" style={{ color: 'white', marginRight: '15px' }}>Home</Link>
-        <Link to="/products" style={{ color: 'white', marginRight: '15px' }}>Produk (Pembeli)</Link>
-        <Link to="/admin" style={{ color: 'white', marginRight: '15px' }}>Admin</Link>
-        <Link to="/login" style={{ color: 'white' }}>Login</Link>
-      </nav>
+  const [user, setUser] = useState(null);
+  const [currentPage, setCurrentPage] = useState('login');
 
-      {/* Konten Halaman */}
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/products" element={<Products />} />
-        <Route path="/contact" element={<Contact />} />
-        
-        {/* Rute Admin */}
-        <Route path="/admin" element={<Admin />} />
-        
-        {/* Rute Login */}
-        <Route path="/login" element={<Auth />} />
-      </Routes>
-    </Router>
-  );
+  useEffect(() => {
+    const loggedInUser = localStorage.getItem('lumpiaku_user');
+    if (loggedInUser) {
+      const foundUser = JSON.parse(loggedInUser);
+      setUser(foundUser);
+    }
+  }, []);
+
+  const handleLogin = (userData) => {
+    setUser(userData);
+    localStorage.setItem('lumpiaku_user', JSON.stringify(userData));
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+    localStorage.removeItem('lumpiaku_user');
+    setCurrentPage('login');
+  };
+
+  if (!user) {
+    return <Auth onLogin={handleLogin} currentPage={currentPage} setCurrentPage={setCurrentPage} />;
+  }
+
+  if (user.role === 'admin') {
+    return <Admin user={user} onLogout={handleLogout} />;
+  }
+
+  return <Customer user={user} onLogout={handleLogout} />;
 }
 
 export default App;

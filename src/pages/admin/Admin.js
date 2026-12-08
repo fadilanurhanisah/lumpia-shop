@@ -4,9 +4,11 @@ import './Admin.css'; // Pastikan Anda punya file CSS-nya
 function Admin() {
   const [orders, setOrders] = useState([]);
 
-  // Mengambil data saat halaman admin pertama kali dibuka
-  useEffect(() => {
-    loadOrders();
+    useEffect(() => {
+    // Mengambil pesanan dari localStorage
+    const dataPesanan = JSON.parse(localStorage.getItem('lumpiaku_pesanan') || '[]');
+    // Urutkan dari yang terbaru (optional)
+    setPesanan(dataPesanan.reverse());
   }, []);
 
   const loadOrders = () => {
