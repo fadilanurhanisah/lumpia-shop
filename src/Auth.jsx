@@ -98,12 +98,7 @@ function Auth({ onLogin, currentPage, setCurrentPage }) {
           </span>
         </p>
 
-        {currentPage === 'login' && (
-          <div style={{ marginTop: '20px', fontSize: '12px', color: '#888', textAlign: 'center', borderTop: '1px solid #eee', paddingTop: '15px' }}>
-            <p>Info Tes Admin:</p>
-            <p>Email: <b>admin@lumpiaku.com</b> | Pass: <b>admin123</b></p>
-          </div>
-        )}
+        
       </div>
     </div>
   );
