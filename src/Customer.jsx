@@ -1,6 +1,12 @@
 import React, { useState } from 'react';
 import './Customer.css'; // Memanggil file CSS responsif
 
+// 1. IMPORT GAMBAR DARI FOLDER SRC/ASSETS
+import imgRebungAyam from './assets/rebung-ayam.jpg';
+import imgLumpia from './assets/lumpia.jpg';
+import imgRebung from './assets/rebung.jpg';
+import imgFrozen from './assets/frozen.jpg';
+
 function Customer({ user, onLogout }) {
   const [activePage, setActivePage] = useState('home');
   
@@ -10,13 +16,15 @@ function Customer({ user, onLogout }) {
   const [alamat, setAlamat] = useState('');
   const [showCheckout, setShowCheckout] = useState(false);
 
-  // Data Produk dengan Gambar Asli
+  // 2. GUNAKAN VARIABEL GAMBAR YANG SUDAH DI-IMPORT
   const menuLumpia = [
-    { id: 1, nama: 'Lumpia Rebung Ayam 19k/5pcs', harga: 19000, deskripsi: 'Lumpia khas Semarang isi rebung dan ayam. Porsi pas untuk camilan.', img: '/rebung_ayam.jpg' },
-    { id: 2, nama: 'Lumpia Rebung Ayam 35k/10pcs', harga: 35000, deskripsi: 'Paket hemat Lumpia Rebung Ayam. Banyak, cukup buat makan bareng keluarga.', img: '/lumpia.jpg' },
-    { id: 3, nama: 'Lumpia Rebung Ayam 58k/20pcs', harga: 58000, deskripsi: 'Paket paling hemat. Banyak, murah, dan bikin kenyang.', img: '/rebung.jpg' },
-    { id: 4, nama: 'Lumpia Frozen Pack', harga: 20000, deskripsi: 'Lumpia mentah siap goreng. Praktis disimpan di kulkas, tahan lama.', img: '/frozen.jpg' },
+    { id: 1, nama: 'Lumpia Rebung Ayam 19k/5pcs', harga: 19000, deskripsi: 'Lumpia khas Semarang isi rebung dan ayam. Porsi pas untuk camilan.', img: imgRebungAyam },
+    { id: 2, nama: 'Lumpia Rebung Ayam 35k/10pcs', harga: 35000, deskripsi: 'Paket hemat Lumpia Rebung Ayam. Banyak, cukup buat makan bareng keluarga.', img: imgLumpia },
+    { id: 3, nama: 'Lumpia Rebung Ayam 58k/20pcs', harga: 58000, deskripsi: 'Paket paling hemat. Banyak, murah, dan bikin kenyang.', img: imgRebung },
+    { id: 4, nama: 'Lumpia Frozen Pack', harga: 20000, deskripsi: 'Lumpia mentah siap goreng. Praktis disimpan di kulkas, tahan lama.', img: imgFrozen },
   ];
+
+  // ... (SISA KODE DI BAWAHNYA TETAP SAMA SEPERTI SEBELUMNYA) ...
 
   const tambahKeKeranjang = (item) => {
     setCart([...cart, item]);
