@@ -1,0 +1,170 @@
+/* src/Customer.css */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.customer-container {
+  background-color: #fcf5eb;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+  background-color: #e67e22;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-weight: bold;
+}
+
+.nav-links span {
+  cursor: pointer;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-cart {
+  padding: 8px 15px;
+  background-color: #fff;
+  color: #e67e22;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-logout {
+  padding: 8px 15px;
+  background-color: #d35400;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* --- HALAMAN UTAMA & PRODUK --- */
+.main-content {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex: 1;
+  width: 100%;
+}
+
+.layout-flex {
+  display: flex;
+  gap: 30px;
+}
+
+.product-section {
+  flex: 1 1 600px;
+}
+
+.cart-section {
+  flex: 1 1 300px;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  background-color: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.product-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 20px;
+}
+
+/* --- MEDIA QUERIES (TAMPILAN HP) --- */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 15px;
+    text-align: center;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .nav-buttons {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .layout-flex {
+    flex-direction: column;
+  }
+
+  .cart-section {
+    position: static;
+    order: -1; /* Keranjang pindah ke atas saat di HP */
+    margin-bottom: 20px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr; /* Produk jadi 1 kolom */
+  }
+
+  /* Home Page Responsif */
+  .hero-box {
+    padding: 30px 15px !important;
+  }
+  .hero-box h1 {
+    font-size: 24px !important;
+  }
+  .hero-box p {
+    font-size: 14px !important;
+  }
+  .features-container {
+    flex-direction: column;
+  }
+
+  /* Tentang & Kontak Responsif */
+  .about-flex, .contact-flex {
+    flex-direction: column !important;
+  }
+}
