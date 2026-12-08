@@ -1,12 +1,6 @@
 import React, { useState } from 'react';
 import './Customer.css'; // Memanggil file CSS responsif
 
-// 1. IMPORT GAMBAR DARI FOLDER SRC/ASSETS
-import imgRebungAyam from '.public/rebung-ayam.jpg';
-import imgLumpia from '.public/lumpia.jpg';
-import imgRebung from '.public/rebung.jpg';
-import imgFrozen from '.public/frozen.jpg';
-
 function Customer({ user, onLogout }) {
   const [activePage, setActivePage] = useState('home');
   
@@ -16,15 +10,14 @@ function Customer({ user, onLogout }) {
   const [alamat, setAlamat] = useState('');
   const [showCheckout, setShowCheckout] = useState(false);
 
-  // 2. GUNAKAN VARIABEL GAMBAR YANG SUDAH DI-IMPORT
+  // Data Produk (Memanggil gambar dari folder public)
+  // Pastikan nama file di folder public SAMA PERSIS dengan di bawah ini
   const menuLumpia = [
-    { id: 1, nama: 'Lumpia Rebung Ayam 19k/5pcs', harga: 19000, deskripsi: 'Lumpia khas Semarang isi rebung dan ayam. Porsi pas untuk camilan.', img: imgRebungAyam },
-    { id: 2, nama: 'Lumpia Rebung Ayam 35k/10pcs', harga: 35000, deskripsi: 'Paket hemat Lumpia Rebung Ayam. Banyak, cukup buat makan bareng keluarga.', img: imgLumpia },
-    { id: 3, nama: 'Lumpia Rebung Ayam 58k/20pcs', harga: 58000, deskripsi: 'Paket paling hemat. Banyak, murah, dan bikin kenyang.', img: imgRebung },
-    { id: 4, nama: 'Lumpia Frozen Pack', harga: 20000, deskripsi: 'Lumpia mentah siap goreng. Praktis disimpan di kulkas, tahan lama.', img: imgFrozen },
+    { id: 1, nama: 'Lumpia Rebung Ayam 19k/5pcs', harga: 19000, deskripsi: 'Lumpia khas Semarang isi rebung dan ayam. Porsi pas untuk camilan.', img: '/rebung_ayam.jpeg' },
+    { id: 2, nama: 'Lumpia Rebung Ayam 35k/10pcs', harga: 35000, deskripsi: 'Paket hemat Lumpia Rebung Ayam. Banyak, cukup buat makan bareng keluarga.', img: '/lumpia.jpeg' },
+    { id: 3, nama: 'Lumpia Rebung Ayam 58k/20pcs', harga: 58000, deskripsi: 'Paket paling hemat. Banyak, murah, dan bikin kenyang.', img: '/rebung.jpeg' },
+    { id: 4, nama: 'Lumpia Frozen Pack', harga: 20000, deskripsi: 'Lumpia mentah siap goreng. Praktis disimpan di kulkas, tahan lama.', img: '/frozen.jpeg' },
   ];
-
-  // ... (SISA KODE DI BAWAHNYA TETAP SAMA SEPERTI SEBELUMNYA) ...
 
   const tambahKeKeranjang = (item) => {
     setCart([...cart, item]);
@@ -313,7 +306,7 @@ function Customer({ user, onLogout }) {
           </div>
         </div>
         <div style={{ textAlign: 'center', marginTop: '30px', borderTop: '1px solid #4a2e22', paddingTop: '20px', color: '#7f8c8d', fontSize: '14px' }}>
-          © 2025 LumpiaKu. All rights reserved.
+          © 2026 LumpiaKu. All rights reserved.
         </div>
       </footer>
     </div>
