@@ -1,52 +1,37 @@
-import React, { useState, useEffect } from 'react';
-import Auth from './Auth';
-import Admin from './Admin';
-import Customer from './Customer';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+
+// Import Halaman
+import Home from './pages/Home';
+import Products from './pages/Products';
+import Contact from './pages/Contact';
+import Admin from './pages/admin/Admin'; // Sesuaikan path dengan struktur folder Anda
+import Auth from './Auth'; // Halaman Login Anda
 
 function App() {
-  const [user, setUser] = useState(null);
-  const [currentPage, setCurrentPage] = useState('login');
-
-  // Cek apakah ada user yang sedang login saat halaman di-refresh
-  useEffect(() => {
-    const loggedInUser = localStorage.getItem('lumpiaku_user');
-    if (loggedInUser) {
-      const foundUser = JSON.parse(loggedInUser);
-      setUser(foundUser);
-      setCurrentPage(foundUser.role === 'admin' ? 'admin' : 'customer');
-    }
-  }, []);
-
-  const handleLogin = (userData) => {
-    setUser(userData);
-    localStorage.setItem('lumpiaku_user', JSON.stringify(userData));
-    setCurrentPage(userData.role === 'admin' ? 'admin' : 'customer');
-  };
-
-  const handleLogout = () => {
-    setUser(null);
-    localStorage.removeItem('lumpiaku_user');
-    setCurrentPage('login');
-  };
-
   return (
-    <div>
-      {!user && (
-        <Auth 
-          onLogin={handleLogin} 
-          currentPage={currentPage} 
-          setCurrentPage={setCurrentPage} 
-        />
-      )}
-      
-      {user && user.role === 'admin' && (
-        <Admin user={user} onLogout={handleLogout} />
-      )}
+    <Router>
+      {/* Navigasi Sederhana (Bisa dihapus jika sudah ada Navbar) */}
+      <nav style={{ padding: '15px', backgroundColor: '#333', color: 'white' }}>
+        <Link to="/" style={{ color: 'white', marginRight: '15px' }}>Home</Link>
+        <Link to="/products" style={{ color: 'white', marginRight: '15px' }}>Produk (Pembeli)</Link>
+        <Link to="/admin" style={{ color: 'white', marginRight: '15px' }}>Admin</Link>
+        <Link to="/login" style={{ color: 'white' }}>Login</Link>
+      </nav>
 
-      {user && user.role === 'customer' && (
-        <Customer user={user} onLogout={handleLogout} />
-      )}
-    </div>
+      {/* Konten Halaman */}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/products" element={<Products />} />
+        <Route path="/contact" element={<Contact />} />
+        
+        {/* Rute Admin */}
+        <Route path="/admin" element={<Admin />} />
+        
+        {/* Rute Login */}
+        <Route path="/login" element={<Auth />} />
+      </Routes>
+    </Router>
   );
 }
 
