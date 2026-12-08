@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import './Customer.css'; // Memanggil file CSS responsif
 
 // 1. IMPORT GAMBAR DARI FOLDER SRC/ASSETS
-import imgRebungAyam from './assets/rebung-ayam.jpg';
-import imgLumpia from './assets/lumpia.jpg';
-import imgRebung from './assets/rebung.jpg';
-import imgFrozen from './assets/frozen.jpg';
+import imgRebungAyam from '.public/rebung-ayam.jpg';
+import imgLumpia from '.public/lumpia.jpg';
+import imgRebung from '.public/rebung.jpg';
+import imgFrozen from '.public/frozen.jpg';
 
 function Customer({ user, onLogout }) {
   const [activePage, setActivePage] = useState('home');
