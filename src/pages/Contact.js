@@ -27,7 +27,7 @@ function Contact() {
             <FaMapMarkerAlt className="info-icon" />
             <div>
               <h3>Alamat</h3>
-              <p>Jl. teluk bayue No. 142, malang, Jawa Timur</p>
+              <p>Jl. teluk bayur No. 142, malang, Jawa Timur</p>
             </div>
           </div>
           <div className="info-card">

@@ -1,27 +1,52 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import Home from './pages/Home';
-import Products from './pages/Products';
-import About from './pages/About';
-import Contact from './pages/Contact';
-import './App.css';
+import React, { useState, useEffect } from 'react';
+import Auth from './Auth';
+import Admin from './Admin';
+import Customer from './Customer';
 
 function App() {
+  const [user, setUser] = useState(null);
+  const [currentPage, setCurrentPage] = useState('login');
+
+  // Cek apakah ada user yang sedang login saat halaman di-refresh
+  useEffect(() => {
+    const loggedInUser = localStorage.getItem('lumpiaku_user');
+    if (loggedInUser) {
+      const foundUser = JSON.parse(loggedInUser);
+      setUser(foundUser);
+      setCurrentPage(foundUser.role === 'admin' ? 'admin' : 'customer');
+    }
+  }, []);
+
+  const handleLogin = (userData) => {
+    setUser(userData);
+    localStorage.setItem('lumpiaku_user', JSON.stringify(userData));
+    setCurrentPage(userData.role === 'admin' ? 'admin' : 'customer');
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+    localStorage.removeItem('lumpiaku_user');
+    setCurrentPage('login');
+  };
+
   return (
-    <Router>
-      <Navbar />
-      <main className="main-content">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
-      </main>
-      <Footer />
-    </Router>
+    <div>
+      {!user && (
+        <Auth 
+          onLogin={handleLogin} 
+          currentPage={currentPage} 
+          setCurrentPage={setCurrentPage} 
+        />
+      )}
+      
+      {user && user.role === 'admin' && (
+        <Admin user={user} onLogout={handleLogout} />
+      )}
+
+      {user && user.role === 'customer' && (
+        <Customer user={user} onLogout={handleLogout} />
+      )}
+    </div>
   );
 }
 
